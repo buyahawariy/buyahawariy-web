@@ -6,25 +6,19 @@
   const formatRupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
   const waLink = (text) => `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
 
-  // 1. Hidrasi harga & tautan WhatsApp / app
+  // 1. Hidrasi harga & link WhatsApp
   let selectedRole = "Konten Kreator";
   const updateBundleLinks = () => {
     const promoTxt = formatRupiah(bundle.promoPrice);
     const normalTxt = formatRupiah(bundle.normalPrice);
-    document.querySelectorAll("[data-bundle-promo]").forEach((el) => {
-      el.textContent = promoTxt;
-    });
-    document.querySelectorAll("[data-bundle-normal]").forEach((el) => {
-      el.textContent = normalTxt;
-    });
+    document.querySelectorAll("[data-bundle-promo]").forEach((el) => (el.textContent = promoTxt));
+    document.querySelectorAll("[data-bundle-normal]").forEach((el) => (el.textContent = normalTxt));
 
     const baseMsg =
       bundle.waMessage ||
       `Assalamu'alaikum Buya Hawariy, saya mau ambil Paket Bundling Pro (Ayat Reels + DoaReels) harga ${promoTxt} sekali bayar.`;
     const href = waLink(`${baseMsg} Profil saya: ${selectedRole}.`);
-    document.querySelectorAll("[data-wa-bundle]").forEach((el) => {
-      el.href = href;
-    });
+    document.querySelectorAll("[data-wa-bundle]").forEach((el) => (el.href = href));
   };
 
   document.querySelectorAll("[data-wa-consult]").forEach((el) => {
@@ -34,14 +28,10 @@
   });
 
   if (cfg.apps?.ayatreels?.url) {
-    document.querySelectorAll("[data-link-ayat]").forEach((el) => {
-      el.href = cfg.apps.ayatreels.url;
-    });
+    document.querySelectorAll("[data-link-ayat]").forEach((el) => (el.href = cfg.apps.ayatreels.url));
   }
   if (cfg.apps?.doareels?.url) {
-    document.querySelectorAll("[data-link-doa]").forEach((el) => {
-      el.href = cfg.apps.doareels.url;
-    });
+    document.querySelectorAll("[data-link-doa]").forEach((el) => (el.href = cfg.apps.doareels.url));
   }
 
   document.querySelectorAll("[data-role]").forEach((btn) => {
@@ -58,7 +48,6 @@
   // 2. Showcase 3 Mode Konten di Hero
   const deckTitle = document.getElementById("deckTitle");
   const deckDesc = document.getElementById("deckDesc");
-  const deckTag = document.getElementById("deckTag");
   const doaQuick = document.getElementById("doaQuick");
   const panes = {
     ayat: document.getElementById("paneAyat"),
@@ -68,19 +57,16 @@
 
   const deckCopy = {
     ayat: {
-      tag: "Ayat Reels • ± 2 Menit Jadi",
-      title: "Murotal + Kata Menyala Otomatis",
-      desc: "Pilih surah, ayat, dan dari 37 qari. Teks Arab & terjemahan Kemenag otomatis sinkron mengikuti bacaan.",
+      title: "Murotal + Kata Menyala",
+      desc: "Pilih surah, ayat & qari. Teks Arab dan terjemahan Kemenag otomatis sinkron.",
     },
     doa: {
-      tag: "DoaReels • ± 1 Menit Jadi",
-      title: "Video Doa Personal & Ber-audio",
-      desc: "Pilih dari 210 doa (buka puasa, sahur, doa orang tua), tulis nama penerima, langsung unduh 1080p.",
+      title: "Video Doa Personal",
+      desc: "210 doa siap pakai, bisa tulis nama orang tersayang, kualitas 1080p tanpa watermark.",
     },
     carousel: {
-      tag: "Ayat Reels Pro • Mode Gambar",
-      title: "Poster & Carousel Ayat PNG",
-      desc: "Ekspor hingga 20 ayat sekaligus jadi gambar 1080×1920 untuk feed Instagram & Story tanpa edit ulang.",
+      title: "Carousel Ayat PNG",
+      desc: "Ekspor hingga 20 ayat jadi gambar 1080×1920 untuk feed Instagram sekali klik.",
     },
   };
 
@@ -101,12 +87,11 @@
       });
       if (deckTitle) deckTitle.textContent = meta.title;
       if (deckDesc) deckDesc.textContent = meta.desc;
-      if (deckTag) deckTag.textContent = meta.tag;
       if (doaQuick) doaQuick.hidden = mode !== "doa";
     });
   });
 
-  // Animasi kata menyala di simulasi Ayat Reels
+  // Animasi kata menyala
   const words = document.querySelectorAll("#simAr span");
   if (words.length) {
     let idx = 0;
@@ -119,10 +104,10 @@
   // Switcher tema DoaReels
   const doaImg = document.getElementById("doaImg");
   const doaMap = {
-    puasa: { src: "assets/img/v-puasa.webp", alt: "Contoh video doa buka puasa di DoaReels" },
-    pagi: { src: "assets/img/v-pagi.webp", alt: "Contoh video doa bangun tidur di DoaReels" },
-    ortu: { src: "assets/img/v-ortu.webp", alt: "Contoh video doa untuk ayah dan ibu di DoaReels" },
-    hujan: { src: "assets/img/v-hujan.webp", alt: "Contoh video doa ketika turun hujan di DoaReels" },
+    puasa: { src: "assets/img/v-puasa.webp", alt: "Contoh video doa buka puasa" },
+    pagi: { src: "assets/img/v-pagi.webp", alt: "Contoh video doa bangun tidur" },
+    ortu: { src: "assets/img/v-ortu.webp", alt: "Contoh video doa untuk ayah dan ibu" },
+    hujan: { src: "assets/img/v-hujan.webp", alt: "Contoh video doa ketika turun hujan" },
   };
   document.querySelectorAll("[data-doa-theme]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -135,33 +120,7 @@
     });
   });
 
-  // 3. Kalkulator Waktu & Biaya Ramadhan
-  const vidRange = document.getElementById("vidRange");
-  const vidCount = document.getElementById("vidCount");
-  const manualTime = document.getElementById("manualTime");
-  const manualCost = document.getElementById("manualCost");
-  const bundleTime = document.getElementById("bundleTime");
-
-  const updateCalc = () => {
-    if (!vidRange) return;
-    const n = Number(vidRange.value || 7);
-    if (vidCount) vidCount.textContent = `${n} video / minggu`;
-    const manualHours = ((n * 90) / 60).toFixed(1).replace(".0", "");
-    const editorCost = n * 50000;
-    const bundleMins = n * 3;
-    if (manualTime) manualTime.textContent = `± ${manualHours} jam`;
-    if (manualCost) manualCost.textContent = `atau ± ${formatRupiah(editorCost)}/minggu`;
-    if (bundleTime) {
-      bundleTime.textContent = bundleMins >= 60 ? `± ${(bundleMins / 60).toFixed(1).replace(".0", "")} jam` : `± ${bundleMins} menit`;
-    }
-  };
-
-  if (vidRange) {
-    vidRange.addEventListener("input", updateCalc);
-    updateCalc();
-  }
-
-  // 4. Modal Video YouTube Shorts
+  // 3. Modal Video YouTube Shorts
   const modal = document.getElementById("ytModal");
   const frame = document.getElementById("ytFrame");
   const closeModal = () => {
