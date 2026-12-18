@@ -1104,3 +1104,150 @@ button {
   color: #fff;
   font-size: 19px;
 }
+
+/* Promo Bundling Pop-up (Cerah, Simpel, Kekinian) */
+.promo-dialog {
+  border: 0;
+  padding: 0;
+  border-radius: 26px;
+  width: min(420px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+  position: fixed;
+  margin: auto;
+}
+
+.promo-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.promo-top {
+  position: relative;
+  padding: 22px 20px 18px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+  border-bottom: 1px solid #d1fae5;
+  text-align: center;
+}
+
+.promo-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.promo-thumbs {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 12px auto 0;
+}
+
+.promo-thumbs img {
+  width: 70px;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+  border: 2px solid #ffffff;
+}
+
+.promo-thumbs img:nth-child(1) {
+  transform: rotate(-6deg) translateY(4px);
+}
+
+.promo-thumbs img:nth-child(2) {
+  width: 78px;
+  z-index: 1;
+}
+
+.promo-thumbs img:nth-child(3) {
+  transform: rotate(6deg) translateY(4px);
+}
+
+.promo-body {
+  padding: 20px 22px 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.promo-body h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.promo-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.promo-price s {
+  color: var(--mut);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.promo-price strong {
+  color: var(--emerald-dark);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.promo-price span {
+  font-size: 13px;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.promo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.promo-list li {
+  display: flex;
+  gap: 8px;
+}
+
+.promo-later {
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px;
+}
+
+.topbar-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 4px;
+}

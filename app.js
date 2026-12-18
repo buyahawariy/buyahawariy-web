@@ -146,4 +146,42 @@
       if (e.key === "Escape" && !modal.hidden) closeModal();
     });
   }
+
+  // 4. Pop-up Promo Bundling (otomatis 1x sehari setelah 2.8 detik, atau dibuka dari topbar)
+  const promoDlg = document.getElementById("promoDialog");
+  const openPromoBtn = document.getElementById("openPromoBtn");
+  const PROMO_KEY = "bh-promo-seen";
+  const today = new Date().toDateString();
+
+  const openPromo = () => {
+    if (!promoDlg || typeof promoDlg.showModal !== "function" || promoDlg.open) return;
+    promoDlg.showModal();
+  };
+
+  if (promoDlg) {
+    promoDlg.addEventListener("click", (e) => {
+      if (e.target === promoDlg || e.target.closest("[data-promo-close]")) {
+        promoDlg.close();
+      }
+    });
+
+    if (openPromoBtn) {
+      openPromoBtn.addEventListener("click", openPromo);
+    }
+
+    let seenToday = false;
+    try {
+      seenToday = localStorage.getItem(PROMO_KEY) === today;
+    } catch {}
+
+    if (!seenToday) {
+      setTimeout(() => {
+        if (modal && !modal.hidden) return;
+        openPromo();
+        try {
+          localStorage.setItem(PROMO_KEY, today);
+        } catch {}
+      }, 2800);
+    }
+  }
 })();

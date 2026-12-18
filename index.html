@@ -19,11 +19,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=4">
+  <link rel="stylesheet" href="/styles.css?v=5">
 </head>
 <body>
   <div class="topbar">
-    🌙 <strong>Ramadhan sebentar lagi!</strong> Siapkan konten dakwah harian dalam hitungan menit • Bundling Hemat 50%
+    🌙 <strong>Ramadhan sebentar lagi!</strong> Siapkan konten dakwah harian dalam hitungan menit • <button type="button" class="topbar-btn" id="openPromoBtn">Lihat Promo Bundling 50%</button>
   </div>
 
   <header class="site-header">
@@ -346,7 +346,35 @@
     </div>
   </div>
 
-  <script src="/config.js?v=4"></script>
-  <script src="/app.js?v=4"></script>
+  <!-- POP-UP PROMO BUNDLING -->
+  <dialog class="promo-dialog" id="promoDialog" aria-labelledby="promoTitle">
+    <div class="promo-top">
+      <button type="button" class="promo-close" data-promo-close aria-label="Tutup promo">&times;</button>
+      <span class="pill">🌙 Promo Jelang Ramadhan • Hemat 50%</span>
+      <div class="promo-thumbs" aria-hidden="true">
+        <img src="assets/img/v-hujan.webp" alt="">
+        <img src="assets/img/v-puasa.webp" alt="">
+        <img src="assets/img/v-ortu.webp" alt="">
+      </div>
+    </div>
+    <div class="promo-body">
+      <h2 id="promoTitle">Bundling Ayat Reels + DoaReels Pro</h2>
+      <div class="promo-price">
+        <s data-bundle-normal>Rp 98.000</s>
+        <strong data-bundle-promo>Rp 49.000</strong>
+        <span>sekali bayar</span>
+      </div>
+      <ul class="promo-list">
+        <li><span>✓</span><span>Aktif Pro di 2 aplikasi sekaligus</span></li>
+        <li><span>✓</span><span>Tanpa watermark, 1080p, pasang logo sendiri</span></li>
+        <li><span>✓</span><span>Cocok untuk stok konten 30 hari Ramadhan</span></li>
+      </ul>
+      <a class="btn btn-amber" data-wa-bundle href="#" target="_blank" rel="noopener">Ambil Bundling Rp 49rb via WA &rarr;</a>
+      <button type="button" class="promo-later" data-promo-close>Nanti saja</button>
+    </div>
+  </dialog>
+
+  <script src="/config.js?v=5"></script>
+  <script src="/app.js?v=5"></script>
 </body>
 </html>
