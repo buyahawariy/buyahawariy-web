@@ -6,19 +6,7 @@
   const formatRupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
   const waLink = (text) => `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
 
-  // 1. Tema gelap/terang
-  const themeBtn = document.getElementById("themeBtn");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem("bh-theme", next);
-      } catch {}
-    });
-  }
-
-  // 2. Hidrasi harga & link WA dari config.js
+  // 1. Hidrasi harga & tautan WhatsApp / app
   let selectedRole = "Konten Kreator";
   const updateBundleLinks = () => {
     const promoTxt = formatRupiah(bundle.promoPrice);
@@ -30,18 +18,19 @@
       el.textContent = normalTxt;
     });
 
-    const msg =
+    const baseMsg =
       bundle.waMessage ||
-      `Assalamu'alaikum Buya Hawariy, saya (${selectedRole}) mau ambil Paket Bundling Pro Ayat Reels + DoaReels seharga ${promoTxt} sekali bayar.`;
-    const roleSuffix = selectedRole ? ` Profil saya: ${selectedRole}.` : "";
-    const href = waLink(msg.includes("Profil saya:") ? msg : msg + roleSuffix);
+      `Assalamu'alaikum Buya Hawariy, saya mau ambil Paket Bundling Pro (Ayat Reels + DoaReels) harga ${promoTxt} sekali bayar.`;
+    const href = waLink(`${baseMsg} Profil saya: ${selectedRole}.`);
     document.querySelectorAll("[data-wa-bundle]").forEach((el) => {
       el.href = href;
     });
   };
 
   document.querySelectorAll("[data-wa-consult]").forEach((el) => {
-    el.href = waLink(cfg.consultWaMessage || "Assalamu'alaikum Buya Hawariy, saya ingin konsultasi tentang Ayat Reels dan DoaReels.");
+    el.href = waLink(
+      cfg.consultWaMessage || "Assalamu'alaikum Buya Hawariy, saya ingin konsultasi tentang bundling Ayat Reels + DoaReels."
+    );
   });
 
   if (cfg.apps?.ayatreels?.url) {
@@ -66,28 +55,60 @@
 
   updateBundleLinks();
 
-  // 3. Simulasi Dual-Phone Showcase di Hero (Ayat Reels vs DoaReels)
-  const screen = document.getElementById("heroScreen");
-  const ayatPane = document.getElementById("simAyat");
-  const doaPane = document.getElementById("simDoa");
-  const doaThemes = document.getElementById("doaThemes");
-  const tabBtns = document.querySelectorAll("[data-stage-tab]");
-
-  const switchStage = (mode) => {
-    const isDoa = mode === "doa";
-    tabBtns.forEach((b) => {
-      const active = b.dataset.stageTab === mode;
-      b.classList.toggle("is-active", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    if (screen) screen.classList.toggle("is-doa", isDoa);
-    if (ayatPane) ayatPane.hidden = isDoa;
-    if (doaPane) doaPane.hidden = !isDoa;
-    if (doaThemes) doaThemes.hidden = !isDoa;
+  // 2. Interactive Creator Deck di Hero (3 mode: Murotal, Doa, Carousel)
+  const miniScreen = document.getElementById("miniScreen");
+  const deckTitle = document.getElementById("deckTitle");
+  const deckDesc = document.getElementById("deckDesc");
+  const deckTag = document.getElementById("deckTag");
+  const doaQuick = document.getElementById("doaQuick");
+  const panes = {
+    ayat: document.getElementById("paneAyat"),
+    doa: document.getElementById("paneDoa"),
+    carousel: document.getElementById("paneCarousel"),
   };
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => switchStage(btn.dataset.stageTab));
+  const deckCopy = {
+    ayat: {
+      tag: "Ayat Reels • 2 Menit Jadi",
+      title: "Video Murotal + Kata Menyala",
+      desc: "Pilih surah, ayat, dan dari 37 qari. Teks Arab dan terjemahan Kemenag RI ikut bergerak otomatis.",
+      cls: "",
+    },
+    doa: {
+      tag: "DoaReels • 1 Menit Jadi",
+      title: "Video Doa Personal & Ber-audio",
+      desc: "Pilih dari 210 doa (buka puasa, sahur, doa orang tua), tulis nama penerima, langsung unduh 1080p.",
+      cls: "is-doa",
+    },
+    carousel: {
+      tag: "Ayat Reels Pro • Mode Gambar",
+      title: "Poster & Carousel Ayat PNG",
+      desc: "Ekspor hingga 20 ayat sekaligus jadi gambar 1080×1920 untuk feed Instagram & Story tanpa edit ulang.",
+      cls: "is-carousel",
+    },
+  };
+
+  document.querySelectorAll("[data-deck-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.deckMode;
+      const meta = deckCopy[mode];
+      if (!meta) return;
+
+      document.querySelectorAll("[data-deck-mode]").forEach((b) => {
+        const active = b.dataset.deckMode === mode;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      Object.entries(panes).forEach(([k, el]) => {
+        if (el) el.hidden = k !== mode;
+      });
+      if (miniScreen) miniScreen.className = "mini-screen" + (meta.cls ? " " + meta.cls : "");
+      if (deckTitle) deckTitle.textContent = meta.title;
+      if (deckDesc) deckDesc.textContent = meta.desc;
+      if (deckTag) deckTag.textContent = meta.tag;
+      if (doaQuick) doaQuick.hidden = mode !== "doa";
+    });
   });
 
   // Animasi kata menyala di simulasi Ayat Reels
@@ -97,10 +118,10 @@
     setInterval(() => {
       words.forEach((w, i) => w.classList.toggle("lit", i <= idx));
       idx = (idx + 1) % words.length;
-    }, 750);
+    }, 700);
   }
 
-  // Switcher tema DoaReels (menggunakan gambar poster asli DoaReels)
+  // Switcher tema DoaReels
   const doaImg = document.getElementById("doaImg");
   const doaMap = {
     puasa: { src: "assets/img/v-puasa.webp", alt: "Contoh video doa buka puasa di DoaReels" },
@@ -119,7 +140,32 @@
     });
   });
 
-  // 4. Modal YouTube Shorts (Contoh Nyata Ayat Reels)
+  // 3. Kalkulator Hemat Waktu Ramadhan
+  const vidRange = document.getElementById("vidRange");
+  const vidCount = document.getElementById("vidCount");
+  const manualTime = document.getElementById("manualTime");
+  const bundleTime = document.getElementById("bundleTime");
+
+  const updateCalc = () => {
+    if (!vidRange) return;
+    const n = Number(vidRange.value || 7);
+    if (vidCount) vidCount.textContent = `${n} video / minggu`;
+    // Asumsi realistis edit manual: ~90 menit (1.5 jam) per video (cari ayat/harakat, download qari, potong audio, keyframe)
+    const manualHours = ((n * 90) / 60).toFixed(1).replace(".0", "");
+    // Pakai bundling: ~3 menit per video
+    const bundleMins = n * 3;
+    if (manualTime) manualTime.textContent = `± ${manualHours} jam`;
+    if (bundleTime) {
+      bundleTime.textContent = bundleMins >= 60 ? `± ${(bundleMins / 60).toFixed(1).replace(".0", "")} jam` : `± ${bundleMins} menit`;
+    }
+  };
+
+  if (vidRange) {
+    vidRange.addEventListener("input", updateCalc);
+    updateCalc();
+  }
+
+  // 4. Modal Video YouTube Shorts
   const modal = document.getElementById("ytModal");
   const frame = document.getElementById("ytFrame");
   const closeModal = () => {
