@@ -55,8 +55,7 @@
 
   updateBundleLinks();
 
-  // 2. Interactive Creator Deck di Hero (3 mode: Murotal, Doa, Carousel)
-  const miniScreen = document.getElementById("miniScreen");
+  // 2. Showcase 3 Mode Konten di Hero
   const deckTitle = document.getElementById("deckTitle");
   const deckDesc = document.getElementById("deckDesc");
   const deckTag = document.getElementById("deckTag");
@@ -69,22 +68,19 @@
 
   const deckCopy = {
     ayat: {
-      tag: "Ayat Reels • 2 Menit Jadi",
-      title: "Video Murotal + Kata Menyala",
-      desc: "Pilih surah, ayat, dan dari 37 qari. Teks Arab dan terjemahan Kemenag RI ikut bergerak otomatis.",
-      cls: "",
+      tag: "Ayat Reels • ± 2 Menit Jadi",
+      title: "Murotal + Kata Menyala Otomatis",
+      desc: "Pilih surah, ayat, dan dari 37 qari. Teks Arab & terjemahan Kemenag otomatis sinkron mengikuti bacaan.",
     },
     doa: {
-      tag: "DoaReels • 1 Menit Jadi",
+      tag: "DoaReels • ± 1 Menit Jadi",
       title: "Video Doa Personal & Ber-audio",
       desc: "Pilih dari 210 doa (buka puasa, sahur, doa orang tua), tulis nama penerima, langsung unduh 1080p.",
-      cls: "is-doa",
     },
     carousel: {
       tag: "Ayat Reels Pro • Mode Gambar",
       title: "Poster & Carousel Ayat PNG",
       desc: "Ekspor hingga 20 ayat sekaligus jadi gambar 1080×1920 untuk feed Instagram & Story tanpa edit ulang.",
-      cls: "is-carousel",
     },
   };
 
@@ -103,7 +99,6 @@
       Object.entries(panes).forEach(([k, el]) => {
         if (el) el.hidden = k !== mode;
       });
-      if (miniScreen) miniScreen.className = "mini-screen" + (meta.cls ? " " + meta.cls : "");
       if (deckTitle) deckTitle.textContent = meta.title;
       if (deckDesc) deckDesc.textContent = meta.desc;
       if (deckTag) deckTag.textContent = meta.tag;
@@ -140,21 +135,22 @@
     });
   });
 
-  // 3. Kalkulator Hemat Waktu Ramadhan
+  // 3. Kalkulator Waktu & Biaya Ramadhan
   const vidRange = document.getElementById("vidRange");
   const vidCount = document.getElementById("vidCount");
   const manualTime = document.getElementById("manualTime");
+  const manualCost = document.getElementById("manualCost");
   const bundleTime = document.getElementById("bundleTime");
 
   const updateCalc = () => {
     if (!vidRange) return;
     const n = Number(vidRange.value || 7);
     if (vidCount) vidCount.textContent = `${n} video / minggu`;
-    // Asumsi realistis edit manual: ~90 menit (1.5 jam) per video (cari ayat/harakat, download qari, potong audio, keyframe)
     const manualHours = ((n * 90) / 60).toFixed(1).replace(".0", "");
-    // Pakai bundling: ~3 menit per video
+    const editorCost = n * 50000;
     const bundleMins = n * 3;
     if (manualTime) manualTime.textContent = `± ${manualHours} jam`;
+    if (manualCost) manualCost.textContent = `atau ± ${formatRupiah(editorCost)}/minggu`;
     if (bundleTime) {
       bundleTime.textContent = bundleMins >= 60 ? `± ${(bundleMins / 60).toFixed(1).replace(".0", "")} jam` : `± ${bundleMins} menit`;
     }

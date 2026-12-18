@@ -1,30 +1,31 @@
-/* Buya Hawariy — Desain Editorial Kekinian (Warm Paper + Deep Forest Obsidian) */
+/* Buya Hawariy — Desain Bright Modern High-Conversion (Tanpa Background Gelap) */
 :root {
-  --bg: #f8f6f0;
-  --bg-card: #ffffff;
-  --bg-soft: #f0ede4;
-  --obsidian: #0a1f18;
-  --obsidian-card: #112b22;
-  --ink: #121c18;
-  --ink-soft: #4e5f58;
-  --ink-inv: #f7f5ee;
-  --ink-inv-soft: #a7beb5;
-  --line: rgba(18, 28, 24, 0.11);
-  --line-inv: rgba(255, 255, 255, 0.13);
-  --emerald: #0d8a64;
-  --emerald-bright: #2dd4a4;
-  --amber: #e68a15;
-  --amber-bright: #ffc457;
-  --coral: #d95d39;
-  --wa: #22c55e;
-  --wa-ink: #052e16;
-  --shadow-sm: 0 4px 20px rgba(15, 28, 23, 0.05);
-  --shadow-lg: 0 24px 60px rgba(10, 31, 24, 0.12);
+  --bg: #ffffff;
+  --bg-tint: #f5fbf8;
+  --bg-warm: #fffaf0;
+  --bg-rose: #fff5f5;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --mut: #64748b;
+  --line: #e2e8f0;
+  --line-emerald: #bbf7d0;
+  --emerald: #059669;
+  --emerald-dark: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #f59e0b;
+  --amber-deep: #d97706;
+  --amber-soft: #fffbeb;
+  --coral: #e11d48;
+  --coral-soft: #fff1f2;
+  --wa: #16a34a;
+  --wa-hover: #15803d;
+  --shadow-xs: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 22px 54px rgba(5, 150, 105, 0.12);
   --r-xl: 28px;
   --r-lg: 22px;
   --r-md: 16px;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
   --font-ar: "Amiri Quran", serif;
 }
 
@@ -40,11 +41,9 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg);
-  background-image: radial-gradient(rgba(18, 28, 24, 0.055) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background: var(--bg);
   color: var(--ink);
-  font: 15.5px/1.62 var(--font-sans);
+  font: 15.5px/1.65 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -81,19 +80,20 @@ button {
   padding: 0 20px;
 }
 
-/* Top Ramadhan Ribbon */
-.ribbon {
-  background: var(--obsidian);
-  color: var(--ink-inv);
+/* Top Promo Bar (Terang & Segar) */
+.topbar {
+  background: linear-gradient(90deg, #ecfdf5, #fffbeb, #ecfdf5);
+  border-bottom: 1px solid #d1fae5;
+  color: #065f46;
   text-align: center;
-  padding: 9px 16px;
-  font-size: 13px;
+  padding: 10px 16px;
+  font-size: 13.5px;
   font-weight: 600;
-  border-bottom: 1px solid rgba(255, 196, 87, 0.2);
 }
 
-.ribbon strong {
-  color: var(--amber-bright);
+.topbar strong {
+  color: #b45309;
+  font-weight: 800;
 }
 
 /* Sticky Navbar */
@@ -101,9 +101,9 @@ button {
   position: sticky;
   top: 0;
   z-index: 45;
-  background: rgba(248, 246, 240, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -123,51 +123,50 @@ button {
 }
 
 .brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--obsidian);
-  color: var(--amber-bright);
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #fff;
   display: grid;
   place-items: center;
   font-weight: 800;
   font-size: 15px;
-  letter-spacing: -0.04em;
-  box-shadow: 0 6px 18px rgba(10, 31, 24, 0.18);
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.26);
   flex: none;
 }
 
 .brand-text strong {
   display: block;
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
 .brand-text small {
   display: block;
   font-size: 11.5px;
-  color: var(--ink-soft);
+  color: var(--mut);
   font-weight: 600;
 }
 
 .nav-links {
   display: none;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
 }
 
 .nav-links a {
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: var(--ink-2);
   transition: color 0.15s;
 }
 
 .nav-links a:hover {
-  color: var(--ink);
+  color: var(--emerald);
 }
 
 @media (min-width: 880px) {
@@ -176,26 +175,20 @@ button {
   }
 }
 
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* Tombol */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 99px;
-  font-weight: 700;
+  border-radius: 14px;
+  font-weight: 800;
   font-size: 15px;
-  min-height: 50px;
+  min-height: 52px;
   padding: 12px 24px;
   text-decoration: none;
   border: 1.5px solid transparent;
-  transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
 }
 
 .btn:active {
@@ -203,93 +196,101 @@ button {
 }
 
 .btn-sm {
-  min-height: 40px;
+  min-height: 42px;
   padding: 8px 18px;
   font-size: 13.5px;
+  border-radius: 12px;
 }
 
-.btn-primary {
-  background: var(--obsidian);
-  color: var(--ink-inv);
-  box-shadow: 0 12px 28px rgba(10, 31, 24, 0.2);
+.btn-cta {
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(5, 150, 105, 0.28);
 }
 
-.btn-primary:hover {
-  background: #14362b;
-  box-shadow: 0 16px 34px rgba(10, 31, 24, 0.28);
+.btn-cta:hover {
+  background: linear-gradient(135deg, #047857, #0f766e);
+  box-shadow: 0 16px 34px rgba(5, 150, 105, 0.36);
 }
 
 .btn-amber {
-  background: linear-gradient(125deg, #ffc457, #ff9947);
-  color: #241300;
-  font-weight: 800;
-  box-shadow: 0 14px 32px rgba(230, 138, 21, 0.34);
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(234, 88, 12, 0.28);
 }
 
 .btn-amber:hover {
-  box-shadow: 0 18px 40px rgba(230, 138, 21, 0.45);
+  box-shadow: 0 16px 36px rgba(234, 88, 12, 0.38);
 }
 
 .btn-outline {
-  background: var(--bg-card);
+  background: #fff;
   border-color: var(--line);
   color: var(--ink);
+  box-shadow: var(--shadow-xs);
 }
 
 .btn-outline:hover {
-  border-color: var(--ink);
+  border-color: var(--emerald);
+  color: var(--emerald);
 }
 
 .btn-wa {
   background: var(--wa);
-  color: var(--wa-ink);
-  font-weight: 800;
-  box-shadow: 0 12px 26px rgba(34, 197, 94, 0.28);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.25);
 }
 
-/* Badges & Headings */
+.btn-wa:hover {
+  background: var(--wa-hover);
+}
+
+/* Pill / Kicker */
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   padding: 6px 14px;
   border-radius: 99px;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
+  background: var(--emerald-soft);
+  border: 1px solid var(--line-emerald);
+  color: var(--emerald-dark);
   font-size: 12.5px;
-  font-weight: 700;
-  color: var(--emerald);
-  box-shadow: var(--shadow-sm);
+  font-weight: 800;
 }
 
-.kicker.is-dark {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--line-inv);
-  color: var(--amber-bright);
-  box-shadow: none;
+.kicker.is-amber {
+  background: var(--amber-soft);
+  border-color: #fde68a;
+  color: #b45309;
 }
 
-.serif-em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+.kicker.is-coral {
+  background: var(--coral-soft);
+  border-color: #fecdd3;
+  color: #be123c;
 }
 
-/* HERO */
+/* HERO SECTION (Cerah, Segar, Bercahaya) */
 .hero {
-  padding: 36px 0 46px;
+  position: relative;
+  padding: 40px 0 56px;
+  background:
+    radial-gradient(800px 460px at 88% 0%, rgba(16, 185, 129, 0.12), transparent 65%),
+    radial-gradient(700px 460px at 10% 10%, rgba(245, 158, 11, 0.11), transparent 65%),
+    linear-gradient(180deg, #ffffff 0%, #f7fcfa 100%);
+  border-bottom: 1px solid var(--line);
 }
 
 .hero-grid {
   display: grid;
-  gap: 36px;
+  gap: 38px;
   align-items: center;
 }
 
 @media (min-width: 940px) {
   .hero {
-    padding: 54px 0 62px;
+    padding: 58px 0 68px;
   }
   .hero-grid {
     grid-template-columns: 1.08fr 0.92fr;
@@ -298,204 +299,158 @@ button {
 }
 
 .hero h1 {
-  font-size: clamp(36px, 5.4vw, 62px);
-  line-height: 1.04;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.08;
   letter-spacing: -0.035em;
-  margin: 16px 0 18px;
+  margin: 16px 0 16px;
+  font-weight: 800;
 }
 
-.hero h1 .serif-em {
-  font-size: 1.08em;
-  color: var(--emerald);
-  display: inline-block;
+.hero h1 mark {
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.22));
+  color: var(--emerald-dark);
+  padding: 0 8px;
+  border-radius: 10px;
 }
 
 .hero-lead {
   font-size: clamp(16px, 1.45vw, 18px);
-  color: var(--ink-soft);
-  max-width: 52ch;
-  margin: 0 0 24px;
+  color: var(--ink-2);
+  max-width: 54ch;
+  margin: 0 0 22px;
 }
 
-.offer-strip {
+.value-pills {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.value-pills li {
   display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.value-pills li span.ic {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+}
+
+.hero-price-box {
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
-  padding: 12px 16px;
-  border-radius: 18px;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 24px;
-  width: fit-content;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--amber-soft);
+  border: 1.5px solid #fcd34d;
+  margin-bottom: 22px;
 }
 
-.offer-tag {
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: #fef3c7;
-  color: #92400e;
+.hero-price-box .tag {
+  background: #ea580c;
+  color: #fff;
   font-size: 12px;
   font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
 }
 
-.offer-strip s {
-  color: var(--ink-soft);
-  font-weight: 600;
+.hero-price-box s {
+  color: var(--mut);
+  font-weight: 700;
+  font-size: 15px;
 }
 
-.offer-strip strong {
-  font-size: 19px;
+.hero-price-box strong {
+  color: #b45309;
+  font-size: 22px;
   font-weight: 800;
-  color: var(--obsidian);
 }
 
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 22px;
 }
 
-.hero-trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-.hero-trust li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.hero-trust li::before {
-  content: "✓";
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #dcfce7;
-  color: #15803d;
-  font-size: 11px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-}
-
-/* Interactive Creator Deck di Hero (Kekinian Bento Preview) */
-.deck {
-  background: var(--obsidian);
-  color: var(--ink-inv);
+/* Showcase Kanan Hero (Terang, Berwarna, Berisi Contoh Nyata) */
+.showcase-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
   border-radius: var(--r-xl);
   padding: 20px;
   box-shadow: var(--shadow-lg);
-  position: relative;
-  overflow: hidden;
 }
 
-.deck::before {
-  content: "";
-  position: absolute;
-  inset: -40% -20% auto auto;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(45, 212, 164, 0.25), transparent 70%);
-  pointer-events: none;
-}
-
-.deck-top {
+.showcase-tabs {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: #f1f5f9;
   margin-bottom: 16px;
 }
 
-.deck-tabs {
-  display: inline-flex;
-  background: rgba(255, 255, 255, 0.08);
-  padding: 4px;
-  border-radius: 99px;
-  gap: 4px;
-}
-
-.deck-tabs button {
+.showcase-tabs button {
+  flex: 1 1 auto;
   border: 0;
   background: transparent;
-  color: var(--ink-inv-soft);
-  font-size: 12.5px;
+  color: var(--ink-2);
   font-weight: 700;
-  padding: 7px 13px;
-  border-radius: 99px;
-  transition: background 0.2s, color 0.2s;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
-.deck-tabs button.is-active {
-  background: var(--amber-bright);
-  color: #241300;
+.showcase-tabs button.is-active {
+  background: #ffffff;
+  color: var(--emerald-dark);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
-.speed-pill {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--emerald-bright);
-  background: rgba(45, 212, 164, 0.12);
-  padding: 5px 11px;
-  border-radius: 99px;
-}
-
-.deck-body {
+.showcase-stage {
   display: grid;
-  grid-template-columns: 1fr;
   gap: 16px;
   align-items: center;
 }
 
 @media (min-width: 520px) {
-  .deck-body {
-    grid-template-columns: 190px 1fr;
+  .showcase-stage {
+    grid-template-columns: 188px 1fr;
   }
 }
 
-.mini-phone {
-  width: 190px;
+.preview-phone {
+  width: 188px;
   margin: 0 auto;
   aspect-ratio: 9 / 16;
   border-radius: 26px;
-  padding: 7px;
-  background: #06110e;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-}
-
-.mini-screen {
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
   overflow: hidden;
+  border: 5px solid #f1f5f9;
+  box-shadow: var(--shadow-md);
   position: relative;
-  background: linear-gradient(170deg, #0b1936, #132a52);
 }
 
-.mini-screen.is-doa {
-  background: #2b1228;
-}
-
-.mini-screen.is-carousel {
-  background: #f5f1e6;
-  color: #15221d;
-}
-
-.sim-ayat {
+.preview-ayat {
   height: 100%;
   padding: 18px 14px;
   display: flex;
@@ -504,14 +459,15 @@ button {
   align-items: center;
   text-align: center;
   gap: 10px;
+  background: linear-gradient(160deg, #047857, #0f766e, #0284c7);
   color: #fff;
 }
 
-.sim-ayat small {
+.preview-ayat small {
   font-size: 10px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.2);
   font-weight: 700;
 }
 
@@ -523,131 +479,141 @@ button {
 }
 
 .sim-ar span {
-  opacity: 0.45;
-  transition: opacity 0.3s, color 0.3s;
+  opacity: 0.55;
+  transition: opacity 0.28s, color 0.28s;
 }
 
 .sim-ar span.lit {
   opacity: 1;
-  color: var(--amber-bright);
+  color: #fde047;
 }
 
-.sim-ayat p {
+.preview-ayat p {
   margin: 0;
   font-size: 10.5px;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.sim-doa {
+.preview-doa {
   height: 100%;
 }
 
-.sim-doa img {
+.preview-doa img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.sim-carousel {
+.preview-carousel {
   height: 100%;
   padding: 18px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   text-align: center;
+  background: linear-gradient(160deg, #fffbeb, #ecfdf5);
+  color: var(--ink);
 }
 
-.sim-carousel small {
+.preview-carousel small {
   font-size: 10px;
   font-weight: 800;
-  color: var(--emerald);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--emerald-dark);
 }
 
-.sim-carousel .ar-dark {
+.preview-carousel .ar-box {
   font-family: var(--font-ar);
-  font-size: 22px;
-  line-height: 1.8;
-  color: #0e1e18;
+  font-size: 21px;
+  line-height: 1.85;
+  color: #064e3b;
 }
 
-.sim-carousel p {
+.preview-carousel p {
   margin: 0;
   font-size: 10.5px;
-  color: #42544d;
-  line-height: 1.45;
+  color: var(--ink-2);
 }
 
-.deck-info {
+.stage-meta {
   display: grid;
   gap: 12px;
 }
 
-.deck-info h3 {
+.stage-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--emerald-soft);
+  color: var(--emerald-dark);
+}
+
+.stage-meta h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.25;
 }
 
-.deck-info p {
+.stage-meta p {
   margin: 0;
   font-size: 13.5px;
-  color: var(--ink-inv-soft);
+  color: var(--ink-2);
 }
 
-.deck-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.metric-box {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--line-inv);
-  border-radius: 14px;
-  padding: 10px 12px;
-}
-
-.metric-box b {
-  display: block;
-  font-size: 16px;
-  color: var(--amber-bright);
-}
-
-.metric-box span {
-  font-size: 11.5px;
-  color: var(--ink-inv-soft);
-}
-
-.doa-quick {
+.doa-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.doa-quick button {
-  border: 1px solid var(--line-inv);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink-inv);
+.doa-chips button {
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--ink-2);
   font-size: 11.5px;
   font-weight: 700;
   padding: 5px 10px;
   border-radius: 99px;
 }
 
-.doa-quick button.is-active {
-  background: #c05f58;
+.doa-chips button.is-active {
+  background: #be123c;
+  color: #fff;
   border-color: transparent;
 }
 
-/* Marquee Ide Konten Ramadhan */
+.mini-proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mini-proof div {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.mini-proof b {
+  display: block;
+  font-size: 15px;
+  color: var(--emerald-dark);
+}
+
+.mini-proof span {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+
+/* Marquee */
 .marquee-wrap {
-  border-top: 1px solid var(--line);
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
-  background: var(--bg-card);
-  padding: 14px 0;
+  padding: 13px 0;
   overflow: hidden;
 }
 
@@ -655,17 +621,17 @@ button {
   display: flex;
   width: max-content;
   gap: 28px;
-  animation: ticker 34s linear infinite;
+  animation: ticker 32s linear infinite;
 }
 
 .marquee-track span {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--ink-2);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .marquee-track i {
@@ -682,256 +648,326 @@ button {
   }
 }
 
-/* Section Umum */
+/* Sections */
 .sec {
-  padding: 64px 0;
+  padding: 68px 0;
+}
+
+.sec.is-tint {
+  background: var(--bg-tint);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.sec.is-warm {
+  background: var(--bg-warm);
+  border-top: 1px solid #fde68a;
+  border-bottom: 1px solid #fde68a;
 }
 
 .sec-head {
-  margin-bottom: 30px;
+  margin-bottom: 32px;
+}
+
+.sec-head.center {
+  text-align: center;
+}
+
+.sec-head.center p {
+  margin-inline: auto;
 }
 
 .sec-head h2 {
-  font-size: clamp(28px, 4.2vw, 44px);
-  line-height: 1.08;
+  font-size: clamp(27px, 3.8vw, 40px);
+  line-height: 1.12;
   letter-spacing: -0.03em;
-  margin: 14px 0 10px;
+  margin: 12px 0 10px;
+  font-weight: 800;
 }
 
 .sec-head p {
   margin: 0;
-  color: var(--ink-soft);
-  max-width: 60ch;
+  color: var(--ink-2);
+  max-width: 62ch;
   font-size: 16px;
 }
 
-/* Section Masalah Kreator (Dark Obsidian Band) */
-.problem-band {
-  background: var(--obsidian);
-  color: var(--ink-inv);
-  padding: 72px 0;
-  position: relative;
-}
-
-.problem-band .sec-head p {
-  color: var(--ink-inv-soft);
-}
-
-.pain-grid {
+/* Masalah -> Solusi Transformation Cards (Bright & Tajam!) */
+.ps-grid {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   margin-bottom: 28px;
 }
 
-.pain-card {
-  background: var(--obsidian-card);
-  border: 1px solid var(--line-inv);
+.ps-card {
+  background: #fff;
+  border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  padding: 24px;
+  padding: 22px;
+  box-shadow: var(--shadow-xs);
+  display: grid;
+  gap: 14px;
 }
 
-.pain-num {
-  display: inline-flex;
-  padding: 4px 11px;
-  border-radius: 99px;
-  background: rgba(217, 93, 57, 0.18);
-  color: #ffb199;
-  font-size: 12px;
+.ps-bad {
+  background: var(--coral-soft);
+  border: 1px solid #fecdd3;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.ps-bad small {
+  display: inline-block;
+  font-size: 11px;
   font-weight: 800;
-  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #be123c;
+  margin-bottom: 4px;
 }
 
-.pain-card h3 {
-  margin: 0 0 8px;
-  font-size: 18px;
+.ps-bad h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  color: #881337;
 }
 
-.pain-card p {
+.ps-bad p {
   margin: 0;
-  font-size: 14px;
-  color: var(--ink-inv-soft);
+  font-size: 13.5px;
+  color: #9f1239;
 }
 
-/* Kalkulator Waktu Ramadhan Interaktif */
-.calc-box {
-  background: linear-gradient(135deg, rgba(255, 196, 87, 0.12), rgba(13, 138, 100, 0.16));
-  border: 1px solid rgba(255, 196, 87, 0.32);
+.ps-good {
+  background: var(--emerald-soft);
+  border: 1px solid #a7f3d0;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.ps-good small {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--emerald-dark);
+  margin-bottom: 4px;
+}
+
+.ps-good h4 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  color: #064e3b;
+}
+
+.ps-good p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #065f46;
+}
+
+/* Kalkulator Waktu & Biaya (Bright Card) */
+.calc-card {
+  background: #ffffff;
+  border: 2px solid #a7f3d0;
   border-radius: var(--r-xl);
-  padding: clamp(22px, 4vw, 34px);
+  padding: clamp(22px, 4vw, 32px);
+  box-shadow: var(--shadow-md);
   display: grid;
   gap: 24px;
   align-items: center;
 }
 
-@media (min-width: 840px) {
-  .calc-box {
-    grid-template-columns: 1.1fr 0.9fr;
+@media (min-width: 860px) {
+  .calc-card {
+    grid-template-columns: 1.05fr 0.95fr;
   }
 }
 
 .calc-ctrl h3 {
   margin: 0 0 6px;
-  font-size: 22px;
+  font-size: 21px;
 }
 
 .calc-ctrl p {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-size: 14.5px;
-  color: var(--ink-inv-soft);
+  color: var(--ink-2);
 }
 
 .slider-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .slider-row input[type="range"] {
-  flex: 1;
-  accent-color: var(--amber-bright);
-  height: 6px;
+  flex: 1 1 200px;
+  accent-color: var(--emerald);
 }
 
-.slider-val {
-  min-width: 122px;
-  text-align: center;
-  padding: 8px 12px;
+.slider-badge {
+  padding: 8px 14px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--emerald-soft);
+  color: var(--emerald-dark);
   font-weight: 800;
   font-size: 14px;
-  color: var(--amber-bright);
 }
 
-.calc-result {
+.calc-out {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-.res-card {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid var(--line-inv);
-  border-radius: var(--r-md);
+.out-box {
+  border-radius: 16px;
   padding: 16px;
+  border: 1px solid var(--line);
+  background: #f8fafc;
 }
 
-.res-card.is-win {
-  background: rgba(13, 138, 100, 0.25);
-  border-color: var(--emerald-bright);
+.out-box.is-win {
+  background: var(--emerald-soft);
+  border-color: #6ee7b7;
 }
 
-.res-card small {
+.out-box small {
   display: block;
   font-size: 12px;
-  color: var(--ink-inv-soft);
-  margin-bottom: 4px;
+  color: var(--mut);
+  font-weight: 600;
 }
 
-.res-card b {
+.out-box b {
   display: block;
   font-size: clamp(20px, 3vw, 26px);
   font-weight: 800;
+  margin: 2px 0;
+  color: var(--coral);
 }
 
-.res-card.is-win b {
-  color: var(--emerald-bright);
+.out-box.is-win b {
+  color: var(--emerald-dark);
 }
 
-/* Personal Branding + Solusi Buya Hawariy */
-.story-bento {
+/* Nilai Jual & Siapa yang Diuntungkan */
+.roi-grid {
   display: grid;
-  gap: 18px;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
 }
 
-@media (min-width: 880px) {
-  .story-bento {
-    grid-template-columns: 1.15fr 0.85fr;
+.roi-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+.roi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--amber-soft);
+  border: 1px solid #fde68a;
+  color: #d97706;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.roi-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.roi-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* Personal Branding Buya Hawariy (Clean & Trusted) */
+.brand-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  border: 1px solid #bbf7d0;
+  border-radius: var(--r-xl);
+  padding: clamp(24px, 4vw, 38px);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .brand-card {
+    grid-template-columns: auto 1fr;
+    gap: 32px;
   }
 }
 
-.story-main {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-xl);
-  padding: clamp(24px, 4vw, 38px);
-  box-shadow: var(--shadow-sm);
-}
-
-.author-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.author-avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: var(--obsidian);
-  color: var(--amber-bright);
+.bh-avatar {
+  width: 108px;
+  height: 108px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: #fff;
   display: grid;
   place-items: center;
+  font-size: 34px;
   font-weight: 800;
-  font-size: 20px;
+  box-shadow: 0 16px 32px rgba(5, 150, 105, 0.25);
+  position: relative;
 }
 
-.author-row strong {
-  display: block;
-  font-size: 17px;
+.bh-avatar small {
+  position: absolute;
+  bottom: -10px;
+  background: #f59e0b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
 }
 
-.author-row span {
-  font-size: 13px;
-  color: var(--ink-soft);
+.brand-card h2 {
+  margin: 10px 0;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.18;
 }
 
-.story-main h2 {
-  font-size: clamp(24px, 3.2vw, 34px);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  margin: 0 0 12px;
-}
-
-.story-main p {
+.brand-card p {
   margin: 0 0 14px;
-  color: var(--ink-soft);
+  color: var(--ink-2);
 }
 
-.story-side {
-  display: grid;
-  gap: 14px;
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.mini-stat-bento {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 20px 22px;
-  box-shadow: var(--shadow-sm);
+.tag-row span {
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid #d1fae5;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--emerald-dark);
 }
 
-.mini-stat-bento.is-accent {
-  background: #eaf7f2;
-  border-color: rgba(13, 138, 100, 0.25);
-}
-
-.mini-stat-bento b {
-  display: block;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--obsidian);
-}
-
-.mini-stat-bento span {
-  font-size: 13.5px;
-  color: var(--ink-soft);
-}
-
-/* 2 Aplikasi Bento Cards */
+/* 2 Aplikasi Showcase */
 .apps-grid {
   display: grid;
   gap: 20px;
@@ -943,66 +979,46 @@ button {
   }
 }
 
-.app-card {
-  background: var(--bg-card);
+.app-box {
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   padding: 28px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
-.app-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.app-box.is-ayat {
+  border-top: 5px solid var(--emerald);
 }
 
-.app-id {
+.app-box.is-doa {
+  border-top: 5px solid #e11d48;
+}
+
+.app-head {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.app-id img {
+.app-head img {
   width: 52px;
   height: 52px;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  box-shadow: var(--shadow-xs);
 }
 
-.app-id h3 {
+.app-head h3 {
   margin: 0;
   font-size: 22px;
-  letter-spacing: -0.02em;
 }
 
-.app-id small {
-  font-size: 13px;
-  color: var(--ink-soft);
+.app-head small {
+  color: var(--mut);
   font-weight: 600;
-}
-
-.app-pill {
-  font-size: 11.5px;
-  font-weight: 800;
-  padding: 5px 11px;
-  border-radius: 99px;
-  background: #e6f6f0;
-  color: var(--emerald);
-}
-
-.app-pill.is-doa {
-  background: #fcebe8;
-  color: #a63d33;
-}
-
-.app-desc {
-  margin: 0;
-  color: var(--ink-soft);
 }
 
 .check-list {
@@ -1012,6 +1028,7 @@ button {
   display: grid;
   gap: 10px;
   font-size: 14.5px;
+  color: var(--ink-2);
 }
 
 .check-list li {
@@ -1027,64 +1044,12 @@ button {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #e6f6f0;
-  color: var(--emerald);
+  background: var(--emerald-soft);
+  color: var(--emerald-dark);
   font-size: 11px;
   font-weight: 800;
   display: grid;
   place-items: center;
-}
-
-.app-foot {
-  margin-top: auto;
-  padding-top: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* Matrix Konten Ramadhan */
-.matrix-grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-
-.matrix-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 22px;
-  box-shadow: var(--shadow-sm);
-}
-
-.matrix-time {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--amber);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 8px;
-}
-
-.matrix-card h3 {
-  margin: 0 0 6px;
-  font-size: 17.5px;
-}
-
-.matrix-card p {
-  margin: 0 0 12px;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.matrix-tag {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: var(--bg-soft);
 }
 
 /* Galeri Hasil */
@@ -1097,13 +1062,13 @@ button {
 }
 
 .gallery-card {
-  flex: 0 0 190px;
+  flex: 0 0 186px;
   scroll-snap-align: start;
-  background: var(--bg-card);
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
 }
 
 .gallery-card img {
@@ -1116,14 +1081,14 @@ button {
   padding: 10px 12px;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: var(--ink-2);
 }
 
 .yt-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 14px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .yt-card {
@@ -1131,7 +1096,7 @@ button {
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #000;
+  background: #0f172a;
   padding: 0;
   text-align: left;
   aspect-ratio: 16 / 10;
@@ -1141,13 +1106,12 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.88;
-  transition: transform 0.25s, opacity 0.25s;
+  opacity: 0.9;
+  transition: transform 0.25s;
 }
 
 .yt-card:hover img {
   transform: scale(1.04);
-  opacity: 1;
 }
 
 .yt-play {
@@ -1157,16 +1121,16 @@ button {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: rgba(10, 31, 24, 0.84);
-  border: 1.5px solid var(--amber-bright);
+  background: rgba(255, 255, 255, 0.94);
   display: grid;
   place-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .yt-play svg {
   width: 20px;
   height: 20px;
-  fill: var(--amber-bright);
+  fill: var(--emerald);
   margin-left: 2px;
 }
 
@@ -1176,7 +1140,7 @@ button {
   right: 0;
   bottom: 0;
   padding: 24px 14px 12px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  background: linear-gradient(transparent, rgba(15, 23, 42, 0.88));
   color: #fff;
 }
 
@@ -1186,11 +1150,11 @@ button {
 }
 
 .yt-cap small {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 12px;
 }
 
-/* Bundling Pricing Section */
+/* Value Stack & Pricing (Cerah, Bersih, Penawaran Jelas!) */
 .pricing-grid {
   display: grid;
   gap: 20px;
@@ -1204,37 +1168,53 @@ button {
 }
 
 .bundle-card {
-  background: var(--obsidian);
-  color: var(--ink-inv);
+  background: #ffffff;
+  border: 2.5px solid var(--emerald);
   border-radius: var(--r-xl);
-  padding: clamp(26px, 4vw, 38px);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
   gap: 18px;
-  box-shadow: var(--shadow-lg);
-  position: relative;
-  overflow: hidden;
-}
-
-.bundle-card::after {
-  content: "";
-  position: absolute;
-  inset: auto -20% -30% auto;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 196, 87, 0.16), transparent 70%);
-  pointer-events: none;
 }
 
 .bundle-badge {
   align-self: flex-start;
   padding: 6px 14px;
   border-radius: 99px;
-  background: linear-gradient(120deg, #ffc457, #ff9947);
-  color: #241300;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #fff;
   font-size: 12px;
   font-weight: 800;
+}
+
+.value-stack {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.stack-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stack-row span:last-child {
+  color: var(--mut);
+  white-space: nowrap;
+}
+
+.stack-row.total {
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 8px;
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .bundle-price {
@@ -1246,26 +1226,22 @@ button {
 
 .bundle-price s {
   font-size: 20px;
-  color: var(--ink-inv-soft);
-  font-weight: 600;
+  color: var(--mut);
+  font-weight: 700;
 }
 
 .bundle-price strong {
   font-size: clamp(36px, 5vw, 48px);
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: var(--amber-bright);
+  color: var(--emerald-dark);
   line-height: 1;
 }
 
 .bundle-price span {
   font-size: 14px;
-  color: var(--ink-inv-soft);
-}
-
-.bundle-card .check-list li::before {
-  background: rgba(45, 212, 164, 0.2);
-  color: var(--emerald-bright);
+  color: var(--ink-2);
+  font-weight: 600;
 }
 
 .role-box {
@@ -1275,8 +1251,8 @@ button {
 
 .role-box label {
   font-size: 13px;
-  color: var(--ink-inv-soft);
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--ink-2);
 }
 
 .role-chips {
@@ -1286,9 +1262,9 @@ button {
 }
 
 .role-chips button {
-  border: 1px solid var(--line-inv);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink-inv-soft);
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--ink-2);
   padding: 7px 13px;
   border-radius: 99px;
   font-size: 12.5px;
@@ -1296,8 +1272,8 @@ button {
 }
 
 .role-chips button.is-active {
-  background: var(--amber-bright);
-  color: #241300;
+  background: var(--emerald);
+  color: #fff;
   border-color: transparent;
 }
 
@@ -1307,11 +1283,11 @@ button {
 }
 
 .trial-card {
-  background: var(--bg-card);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   padding: 22px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1325,7 +1301,7 @@ button {
 .trial-card p {
   margin: 0;
   font-size: 14px;
-  color: var(--ink-soft);
+  color: var(--ink-2);
 }
 
 /* FAQ */
@@ -1336,11 +1312,11 @@ button {
 }
 
 .faq-list details {
-  background: var(--bg-card);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   padding: 16px 20px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
 }
 
 .faq-list summary {
@@ -1372,38 +1348,38 @@ button {
 .faq-list details p {
   margin: 10px 0 0;
   font-size: 14.5px;
-  color: var(--ink-soft);
+  color: var(--ink-2);
 }
 
-/* Banner Akhir */
+/* Banner Penutup (Segar & Cerah) */
 .final-cta {
-  background: linear-gradient(125deg, #0a1f18, #144335);
-  color: var(--ink-inv);
+  background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+  border: 1.5px solid #a7f3d0;
   border-radius: var(--r-xl);
-  padding: clamp(32px, 5vw, 52px) 24px;
+  padding: clamp(32px, 5vw, 50px) 24px;
   text-align: center;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .final-cta h2 {
-  font-size: clamp(26px, 4.2vw, 40px);
-  line-height: 1.1;
-  margin: 0 0 12px;
+  font-size: clamp(25px, 4vw, 38px);
+  line-height: 1.12;
+  margin: 0 0 10px;
 }
 
 .final-cta p {
   margin: 0 auto 24px;
   max-width: 54ch;
-  color: var(--ink-inv-soft);
+  color: var(--ink-2);
 }
 
 /* Footer */
 .site-footer {
-  margin-top: 40px;
   border-top: 1px solid var(--line);
+  background: #ffffff;
   padding: 28px 0 92px;
   font-size: 13.5px;
-  color: var(--ink-soft);
+  color: var(--mut);
 }
 
 .footer-inner {
@@ -1423,6 +1399,7 @@ button {
 .footer-links a {
   text-decoration: none;
   font-weight: 700;
+  color: var(--ink-2);
 }
 
 /* Floating WA */
@@ -1437,11 +1414,11 @@ button {
   padding: 12px 18px 12px 14px;
   border-radius: 99px;
   background: var(--wa);
-  color: var(--wa-ink);
+  color: #fff;
   font-weight: 800;
   font-size: 14px;
   text-decoration: none;
-  box-shadow: 0 12px 28px rgba(34, 197, 94, 0.38);
+  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.35);
 }
 
 .wa-fab svg {
@@ -1464,7 +1441,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(0, 0, 0, 0.82);
+  background: rgba(15, 23, 42, 0.78);
   display: grid;
   place-items: center;
   padding: 18px;
@@ -1477,7 +1454,6 @@ button {
   border-radius: 22px;
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .modal-box iframe {
@@ -1494,8 +1470,8 @@ button {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(15, 23, 42, 0.8);
   color: #fff;
   font-size: 20px;
   line-height: 1;
